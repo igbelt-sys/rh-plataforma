@@ -1,0 +1,46 @@
+<form [formGroup]="form" (ngSubmit)="save()">
+  <div *ngIf="message" class="form-message">{{ message }}</div>
+
+  <div class="form-field">
+    <label>Usuário ID</label>
+    <input formControlName="usuarioId" type="number" />
+    <div *ngIf="submitted && f['usuarioId'].errors" class="error">
+      <div *ngIf="f['usuarioId'].errors['required']">O ID do usuário é obrigatório.</div>
+      <div *ngIf="f['usuarioId'].errors['min']">O ID deve ser maior que zero.</div>
+    </div>
+  </div>
+
+  <div class="form-field">
+    <label>Título</label>
+    <input formControlName="titulo" />
+    <div *ngIf="submitted && f['titulo'].errors" class="error">
+      <div *ngIf="f['titulo'].errors['required']">O título é obrigatório.</div>
+      <div *ngIf="f['titulo'].errors['minlength']">O título deve ter ao menos 3 caracteres.</div>
+    </div>
+  </div>
+
+  <div class="form-field">
+    <label>Resumo</label>
+    <textarea formControlName="resumo"></textarea>
+  </div>
+
+  <div class="form-field">
+    <label>Formação</label>
+    <input formControlName="formacao" />
+  </div>
+
+  <div class="form-field">
+    <label>Habilidades (separadas por vírgula)</label>
+    <input formControlName="habilidades" />
+  </div>
+
+  <div class="form-field">
+    <label>LinkedIn</label>
+    <input formControlName="linkedin" />
+    <div *ngIf="submitted && f['linkedin'].errors" class="error">
+      <div *ngIf="f['linkedin'].errors['pattern']">Informe um endereço de LinkedIn válido.</div>
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="form.invalid">Salvar</button>
+</form>

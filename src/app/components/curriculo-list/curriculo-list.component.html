@@ -1,0 +1,10 @@
+<div *ngFor="let c of curriculos" class="curriculo-card">
+  <h3>{{ c.titulo }} — (Usuário {{ c.usuarioId }})</h3>
+  <p>{{ c.resumo }}</p>
+  <p><strong>Habilidades:</strong> {{ c.habilidades?.join(', ') }}</p>
+  <a [href]="c.linkedin" target="_blank">LinkedIn</a>
+  <div class="actions">
+    <a [routerLink]="['/curriculos/editar', c.id]">Editar</a>
+    <button (click)="delete(c.id)">Excluir</button>
+  </div>
+</div>

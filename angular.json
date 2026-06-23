@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "rh-platform": {
+    "plataforma-rh": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -56,10 +56,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "rh-platform:build:production"
+              "buildTarget": "plataforma-rh:build:production"
             },
             "development": {
-              "buildTarget": "rh-platform:build:development"
+              "buildTarget": "plataforma-rh:build:development"
             }
           },
           "defaultConfiguration": "development"
